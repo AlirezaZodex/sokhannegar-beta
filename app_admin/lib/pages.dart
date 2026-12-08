@@ -373,8 +373,8 @@ class _A extends State<AdsPage> {
             TextField(controller: link, textDirection: TextDirection.ltr, decoration: const InputDecoration(hintText: 'https://')),
             const SizedBox(height: 8),
             OutlinedButton.icon(onPressed: () async {
-              final r = await FilePicker.platform.pickFiles(type: FileType.image);
-              if (r?.files.single.path != null) setState(() => img = r!.files.single.path);
+              final r = await FilePicker.pickFile(type: FileType.image);
+              if (r?.path != null) setState(() => img = r!.path);
             }, icon: const Icon(Icons.image), label: Text(img == null ? 'انتخاب تصویر (۹۰۰×۳۰۰)' : img!.split('/').last)),
             const SizedBox(height: 12),
             GradientButton(label: 'انتشار بنر', busy: busy, onTap: () async {
@@ -424,8 +424,8 @@ class _Up extends State<UpdatesPage> {
             const Align(alignment: Alignment.centerRight, child: Text('انتشار نسخهٔ جدید', style: TextStyle(fontWeight: FontWeight.w800))),
             const SizedBox(height: 10),
             OutlinedButton.icon(onPressed: () async {
-              final r = await FilePicker.platform.pickFiles(type: FileType.any);
-              final p = r?.files.single.path;
+              final r = await FilePicker.pickFile(type: FileType.any);
+              final p = r?.path;
               if (p != null && p.toLowerCase().endsWith('.apk')) { setState(() => apk = p); } else if (p != null) { toast(context, 'فقط فایل APK'); }
             }, icon: const Icon(Icons.android), label: Text(apk == null ? 'انتخاب فایل APK' : apk!.split('/').last)),
             const SizedBox(height: 8),
