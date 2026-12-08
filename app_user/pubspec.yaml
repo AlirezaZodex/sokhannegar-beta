@@ -7,6 +7,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   sn_core:
     path: ../packages/sn_core
   dio: any
@@ -14,9 +16,10 @@ dependencies:
   path: any
   shared_preferences: any
   photo_manager: any
+  photo_manager_image_provider: any
   video_player: any
   ffmpeg_kit_flutter_new: any   # must be a build that includes libx264 + libass (full-gpl); verify on pub.dev
-  file_picker: any
+  file_picker: ^8.3.7
   url_launcher: any
   open_filex: any
   crypto: any
