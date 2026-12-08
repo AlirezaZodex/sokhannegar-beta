@@ -1,0 +1,31 @@
+name: Build APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/fetch_fonts.py
+      - run: python tools/bootstrap_flutter.py
+      - run: flutter build apk --debug
+        working-directory: app_user
+      - run: flutter build apk --debug
+        working-directory: app_admin
+      - run: |
+          mkdir out
+          cp app_user/build/app/outputs/flutter-apk/app-debug.apk out/SokhanNegar-user-1.0.0-beta.apk
+          cp app_admin/build/app/outputs/flutter-apk/app-debug.apk out/SokhanNegar-admin-1.0.0-beta.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SokhanNegar-APKs
+          path: out/
