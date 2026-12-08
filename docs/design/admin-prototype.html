@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل مدیریت SokhanNegar</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05040a;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);--text:#f4f1ff;--mute:#a39cc4;--v:#a855f7;--b:#4f8cff;--ok:#4ade80;--warn:#fbbf24;--bad:#fb7185;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(500px 400px at 85% -5%,rgba(124,58,237,.4),transparent 70%),radial-gradient(420px 380px at 0% 40%,rgba(37,99,235,.28),transparent 70%),radial-gradient(360px 300px at 90% 100%,rgba(192,38,211,.22),transparent 70%);pointer-events:none}
+*{scrollbar-width:thin;scrollbar-color:rgba(168,85,247,.55) transparent}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a855f7,#4f8cff);border-radius:99px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid rgba(168,85,247,.8);outline-offset:2px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{position:relative;display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:20px 14px;background:rgba(14,10,28,.72);backdrop-filter:blur(24px);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:4px;z-index:30}
+.brand{font-family:'Montserrat','Vazirmatn',sans-serif;font-weight:900;font-size:21px;direction:ltr;text-align:center;padding:6px 0 2px;background:linear-gradient(90deg,#e9d5ff,#a855f7,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bsub{text-align:center;color:var(--mute);font-size:12px;margin-bottom:16px}
+.nv{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:0;background:none;color:var(--mute);cursor:pointer;font-weight:500;font-size:14.5px;text-align:start;transition:.25s;position:relative}
+.nv:hover{background:rgba(168,85,247,.09);color:#fff}
+.nv.on{color:#fff;background:linear-gradient(135deg,rgba(168,85,247,.32),rgba(79,140,255,.2));box-shadow:0 0 24px rgba(168,85,247,.25),inset 0 0 0 1px rgba(168,85,247,.4)}
+.nv.on svg{stroke:#e9d5ff;filter:drop-shadow(0 0 6px #a855f7)}
+.nv .bd{margin-inline-start:auto;background:var(--bad);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px}
+.sp{flex:1}
+main{position:relative;padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.top h1{font-size:24px;font-weight:900}
+.top .sub{color:var(--mute);font-size:13px}
+.me{margin-inline-start:auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 6px 5px 14px}
+.me i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8b3dff,#4f8cff);display:grid;place-items:center;font-style:normal;font-weight:800}
+.menu{display:none}
+.demo{background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.04));border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:16px;padding:10px 16px;font-size:13px;margin-bottom:18px}
+.page{display:none}.page.on{display:block;animation:up .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:24px;padding:18px;overflow:hidden;transition:border-color .25s}
+.card:hover{border-color:rgba(168,85,247,.35)}
+.card h3{font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.stat{padding:16px}.stat small{color:var(--mute);font-size:12.5px}.stat b{display:block;font-size:28px;font-weight:900;margin-top:4px}
+.stat .ic{position:absolute;inset-inline-end:14px;top:14px;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(168,85,247,.3),rgba(79,140,255,.2));color:#d8b4fe}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ring{display:grid;justify-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.rg{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--v) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative;transition:.8s}
+.rg::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#120d24}
+.rg b{position:relative;font-size:17px;font-weight:900;color:var(--text)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{color:var(--mute);font-weight:700;text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+tr:last-child td{border:0}
+tbody tr{transition:.2s}tbody tr:hover{background:rgba(168,85,247,.07)}
+.chip{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(74,222,128,.15);color:var(--ok)}
+.chip.w{background:rgba(251,191,36,.15);color:var(--warn)}.chip.r{background:rgba(251,113,133,.16);color:var(--bad)}.chip.b{background:rgba(79,140,255,.18);color:#93c5fd}.chip.g{background:rgba(148,163,184,.18);color:#94a3b8}.chip.p{background:rgba(168,85,247,.2);color:#e9d5ff}
+.btn{border:0;border-radius:14px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#8b3dff,#4f8cff);box-shadow:0 8px 22px rgba(120,70,255,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.s{padding:6px 12px;font-size:12px;border-radius:11px;box-shadow:none}
+.btn.o{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid var(--line)}
+.btn.d{background:rgba(251,113,133,.15);color:var(--bad);box-shadow:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.in{background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--text);min-width:0;transition:.2s;width:100%}
+.in:focus{border-color:var(--v);box-shadow:0 0 16px rgba(168,85,247,.35)}
+.in option{background:#1a1330}
+.srch{position:relative;flex:1;min-width:200px;max-width:340px}.srch .in{padding-inline-start:40px}.srch svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s}
+.chips button.on{color:#fff;border-color:var(--v);background:rgba(168,85,247,.25);box-shadow:0 0 14px rgba(168,85,247,.35)}
+.pb{width:90px;height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;display:inline-block;vertical-align:middle;margin-inline-end:8px}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--b));border-radius:9px}
+.fl{display:grid;gap:12px}.fl label{font-size:13px;color:var(--mute);display:grid;gap:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tg{width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;cursor:pointer;border:0;transition:.3s;flex:none}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}
+.tg.on{background:linear-gradient(135deg,var(--v),var(--b))}.tg.on::after{right:23px}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.lr:last-child{border:0}.lr small{display:block;color:var(--mute);font-size:12px}
+.seg{display:inline-flex;background:rgba(255,255,255,.07);border-radius:12px;padding:3px}.seg button{border:0;background:none;color:var(--mute);padding:6px 14px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}.seg button.on{background:linear-gradient(135deg,var(--v),var(--b));color:#fff}
+input[type=range]{accent-color:#a855f7;width:160px}
+.tk{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+.tli{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;cursor:pointer;border:1px solid transparent;transition:.2s}
+.tli:hover,.tli.on{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.4)}
+.tli h4{font-size:14px;font-weight:700}.tli small{color:var(--mute);font-size:12px}
+.tic{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,rgba(168,85,247,.28),rgba(79,140,255,.2));color:#d8b4fe}
+.bub{max-width:86%;padding:10px 14px;border-radius:18px;margin:8px 0;font-size:13.5px;line-height:1.9}
+.bub small{display:block;font-size:11px;opacity:.7;font-weight:700}
+.bub.u{background:var(--card);border:1px solid var(--line);border-end-start-radius:5px}
+.bub.a{background:linear-gradient(135deg,#7c3aed,#4f46e5);margin-inline-start:auto;border-end-end-radius:5px}
+.adp{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/1;background:repeating-linear-gradient(45deg,rgba(168,85,247,.1),rgba(168,85,247,.1) 10px,transparent 10px,transparent 20px);border:1.5px dashed rgba(168,85,247,.6);display:grid;place-items:center;color:var(--mute);font-weight:700}
+.adp img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.adp span{position:absolute;top:8px;inset-inline-end:10px;background:#000a;color:#fff;font-size:10.5px;padding:2px 9px;border-radius:99px;z-index:1}
+.logs{font-family:ui-monospace,Consolas,monospace;font-size:12px;direction:ltr;text-align:left;background:#0a0716;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:210px;overflow:auto;line-height:1.8;color:#c4b5fd}
+.logs .e{color:var(--bad)}.logs .w{color:var(--warn)}
+.modal{position:fixed;inset:0;background:rgba(5,4,10,.8);backdrop-filter:blur(10px);z-index:60;display:none;place-items:center;padding:20px}.modal.on{display:grid;animation:up .3s}
+.mb{width:100%;max-width:440px;background:#120d24;border:1px solid var(--line);border-radius:26px;padding:22px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px) scale(.9);background:rgba(30,22,56,.95);border:1px solid var(--v);padding:11px 20px;border-radius:16px;font-size:14px;opacity:0;transition:.35s cubic-bezier(.2,1.3,.4,1);pointer-events:none;z-index:90;box-shadow:0 10px 30px rgba(168,85,247,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#login{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;padding:20px}
+#login::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 400px at 70% 20%,rgba(124,58,237,.5),transparent 70%),radial-gradient(420px 380px at 20% 80%,rgba(37,99,235,.35),transparent 70%)}
+.lb{position:relative;width:100%;max-width:380px;padding:30px 26px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(20px);border-radius:28px;text-align:center}
+.lb .brand{font-size:30px}.lb p{color:var(--mute);font-size:13px;margin:6px 0 22px}
+.lb .btn{width:100%;margin-top:6px;padding:14px;font-size:15px}
+.err{color:var(--bad);font-size:12.5px;min-height:18px;margin-top:8px}
+@media(max-width:960px){.shell{grid-template-columns:1fr}aside{position:fixed;inset-block:0;inset-inline-start:0;width:262px;transform:translateX(110%);transition:transform .4s cubic-bezier(.2,1,.3,1)}[dir=rtl] aside{transform:translateX(110%)}aside.open{transform:none!important}.menu{display:grid}main{padding:16px 14px 60px}.two,.cols,.tk{grid-template-columns:1fr}.me span{display:none}}
+.mbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);place-items:center;cursor:pointer;color:var(--text)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="login"><form class="lb" id="lf"><div class="brand">SokhanNegar</div><p>ورود به پنل مدیریت</p>
+<div class="fl"><input class="in" id="lu" placeholder="نام کاربری مدیر" autocomplete="username" dir="ltr"><input class="in" id="lp" type="password" placeholder="رمز عبور" autocomplete="current-password" dir="ltr"><input class="in" id="lc" placeholder="کد تأیید دومرحله‌ای" inputmode="numeric" maxlength="6" dir="ltr"></div>
+<div class="err" id="le"></div><button class="btn" type="submit">ورود</button></form></div>
+<div class="shell">
+<aside id="side"><div class="brand">SokhanNegar</div><div class="bsub">پنل مدیریت</div><div id="nav"></div><div class="sp"></div><button class="nv" id="out"><svg class="i" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9"/></svg>خروج</button></aside>
+<main>
+<div class="top"><button class="mbtn menu" id="mb" aria-label="منو"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><h1 id="ttl">داشبورد</h1><div class="sub">۱۶ آذر ۱۴۰۵</div></div><div class="me"><span>مدیر کل</span><i>م</i></div></div>
+<div class="demo">نسخهٔ نمایشی: داده‌ها نمونه هستند و این صفحه هنوز به سرور واقعی وصل نیست.</div>
+
+<section class="page on" id="p-dash"><div class="grid6" id="stats"></div>
+<div class="two"><div class="card"><h3>پردازش‌های ۷ روز اخیر</h3><svg id="chart" viewBox="0 0 420 190" style="width:100%"></svg></div><div class="card"><h3>منابع سرور</h3><div class="rings" id="rings"></div></div></div>
+<div class="card"><h3>آخرین پردازش‌ها</h3><div class="tw"><table id="recent"></table></div></div></section>
+
+<section class="page" id="p-users"><div class="bar"><div class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="in" id="us" placeholder="جستجوی کاربر…"></div></div><div class="card"><div class="tw"><table id="ut"></table></div></div></section>
+
+<section class="page" id="p-jobs"><div class="bar"><div class="chips" id="jf"></div></div><div class="card"><div class="tw"><table id="jt"></table></div></div></section>
+
+<section class="page" id="p-tickets"><div class="bar"><div class="chips" id="tf"></div><select class="in" id="ts" style="width:auto"><option value="">همهٔ وضعیت‌ها</option><option value="open">باز</option><option value="review">در حال بررسی</option><option value="answered">پاسخ داده شد</option><option value="closed">بسته</option></select></div>
+<div class="tk"><div class="card" id="tl"></div><div class="card" id="td"><p style="color:var(--mute)">یک تیکت را انتخاب کنید.</p></div></div></section>
+
+<section class="page" id="p-ads"><div class="cols"><div class="card"><h3>ثبت بنر جدید</h3><div class="fl">
+<label>عنوان داخلی<input class="in" id="at" placeholder="مثلاً: کمپین زمستانی"></label>
+<label>لینک (با لمس بنر باز می‌شود)<input class="in" id="al" dir="ltr" placeholder="https://"></label>
+<label>تصویر بنر (پیشنهادی ۹۰۰×۳۰۰)<input class="in" id="ai" type="file" accept="image/*"></label>
+<div class="row2"><label>شروع<input class="in" id="as" type="date"></label><label>پایان<input class="in" id="ae" type="date"></label></div>
+<button class="btn" id="apub">انتشار بنر</button></div></div>
+<div class="card"><h3>پیش‌نمایش در برنامه</h3><div class="adp" id="apv">محل تبلیغات شما</div><p class="sub" style="color:var(--mute);font-size:12.5px;margin-top:10px">اگر بنر فعالی نباشد، کاربران عبارت «محل تبلیغات شما» را می‌بینند.</p></div></div>
+<div class="card" style="margin-top:14px"><h3>تاریخچهٔ بنرها</h3><div class="tw"><table id="at2"></table></div></div></section>
+
+<section class="page" id="p-upd"><div class="cols"><div class="card"><h3>انتشار نسخهٔ جدید</h3><div class="fl">
+<label>فایل APK<input class="in" id="uf" type="file" accept=".apk"></label>
+<div class="row2"><label>نام نسخه<input class="in" id="un" dir="ltr" placeholder="1.2.0"></label><label>کد نسخه<input class="in" id="uc" dir="ltr" inputmode="numeric" placeholder="3"></label></div>
+<label>حداقل نسخهٔ پشتیبانی‌شده (کد)<input class="in" id="um" dir="ltr" inputmode="numeric" placeholder="1"></label>
+<label>یادداشت انتشار<textarea class="in" id="ur" rows="4" placeholder="تغییرات این نسخه…"></textarea></label>
+<div class="lr" style="padding:4px 0"><span>به‌روزرسانی اجباری</span><button class="tg" id="umd" aria-label="اجباری"></button></div>
+<button class="btn" id="upub">انتشار</button></div></div>
+<div class="card"><h3>نسخهٔ فعال</h3><div id="uact"></div></div></div>
+<div class="card" style="margin-top:14px"><h3>تاریخچهٔ نسخه‌ها</h3><div class="tw"><table id="ut2"></table></div></div></section>
+
+<section class="page" id="p-ai"><div class="cols"><div class="card"><h3>مدل تشخیص گفتار</h3>
+<div class="lr"><span>مدل پیش‌فرض<small>بسته به CPU/RAM/GPU سرور انتخاب شود</small></span><div class="seg" id="mdl"><button>tiny</button><button>base</button><button class="on">small</button><button>medium</button></div></div>
+<div class="lr"><span>پردازنده<small>در صورت نبود CUDA به CPU برمی‌گردد</small></span><div class="seg" id="cmp"><button class="on">خودکار</button><button>CPU</button><button>GPU</button></div></div>
+<div class="lr"><span>تشخیص زبان هر جمله<small>فارسی و انگلیسی هر کدام به زبان خودش</small></span><button class="tg on" aria-label="چندزبانه"></button></div>
+<div class="lr"><span>ترجمه<small>فعال‌سازی سرویس ترجمه</small></span><button class="tg" aria-label="ترجمه"></button></div></div>
+<div class="card"><h3>محدودیت‌ها</h3>
+<div class="lr"><span>پردازش همزمان</span><span><input type="range" id="cc" min="1" max="4" value="2"> <b id="ccv">۲</b></span></div>
+<div class="lr"><span>حداکثر طول ویدیو (دقیقه)</span><input class="in" value="10" style="width:90px" dir="ltr" inputmode="numeric"></div>
+<div class="lr"><span>پاک‌سازی فایل‌ها بعد از (روز)</span><input class="in" value="7" style="width:90px" dir="ltr" inputmode="numeric"></div>
+<div class="lr"><span>حداکثر صف</span><input class="in" value="50" style="width:90px" dir="ltr" inputmode="numeric"></div>
+<div style="margin-top:14px"><button class="btn" id="aisv">ذخیرهٔ تنظیمات</button></div></div></div></section>
+
+<section class="page" id="p-sys"><div class="cols"><div class="card"><h3>سرویس‌ها</h3><div class="tw"><table id="svt"></table></div></div>
+<div class="card"><h3>فضا و پشتیبان</h3><div id="stor"></div><div style="margin-top:14px"><button class="btn" id="bk">پشتیبان‌گیری از پایگاه داده</button></div></div></div>
+<div class="card" style="margin-top:14px"><h3>گزارش خطا</h3><div class="logs" id="lg"></div></div></section>
+
+<section class="page" id="p-audit"><div class="card"><h3>گزارش فعالیت مدیران</h3><div class="tw"><table id="aut"></table></div></div></section>
+</main></div>
+
+<div class="modal" id="md"><div class="mb" id="mbx"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))},f=function(n){return n.toLocaleString('fa-IR')};
+var toast=$('#toast'),tm;function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){toast.classList.remove('show')},2000)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var IC={dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.4 4 5"/>',jobs:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',ticket:'<path d="M3 9a2 2 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v14" stroke-dasharray="2 3"/>',ads:'<path d="M3 11v3a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/>',upd:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',sys:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',audit:'<path d="M9 3h6l4 4v14H5V3z"/><path d="M9 12h6M9 16h6"/>',bug:'<path d="M8 8a4 4 0 0 1 8 0v7a4 4 0 0 1-8 0z"/><path d="M12 4v16M3 10h4M17 10h4M3 17h4M17 17h4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24">'+IC[n]+'</svg>'}
+var PG=[['dash','داشبورد','dash'],['users','کاربران','users'],['jobs','پردازش‌ها','jobs'],['tickets','تیکت‌ها','ticket'],['ads','بنر تبلیغات','ads'],['upd','به‌روزرسانی برنامه','upd'],['ai','تنظیمات هوش مصنوعی','ai'],['sys','سیستم','sys'],['audit','گزارش فعالیت','audit']];
+// data
+var U=[['سارا احمدی','sara@mail.com','۱۴۰۵/۰۸/۰۱',24,96,1],['آریا موسوی','arya@mail.com','۱۴۰۵/۰۸/۰۹',12,84,1],['نیما کریمی','nima@mail.com','۱۴۰۵/۰۸/۱۴',31,140,1],['مینا رضایی','mina@mail.com','۱۴۰۵/۰۸/۲۰',5,18,1],['پویا صادقی','pooya@mail.com','۱۴۰۵/۰۸/۲۲',44,210,0],['لیلا حسینی','leila@mail.com','۱۴۰۵/۰۹/۰۲',9,33,1],['امیر نوری','amir@mail.com','۱۴۰۵/۰۹/۰۵',17,71,1],['هستی فتحی','hasti@mail.com','۱۴۰۵/۰۹/۱۱',3,9,1]];
+var ST={done:['تکمیل‌شده',''],fail:['ناموفق','r'],proc:['در حال پردازش','b'],queue:['در صف','w'],trans:['رونویسی','p'],rend:['رندر','p'],canc:['لغوشده','g']};
+var J=[['J-2041','سارا احمدی','سفر شمال','done',100,'۰۲:۱۰','FA+EN'],['J-2040','نیما کریمی','پادکست ۷','proc',64,'—','FA'],['J-2039','آریا موسوی','معرفی محصول','trans',38,'—','FA+EN'],['J-2038','لیلا حسینی','ولاگ کافه','queue',0,'—','FA'],['J-2037','پویا صادقی','کلاس زبان','fail',0,'۰۰:۴۱','EN'],['J-2036','امیر نوری','آموزش','rend',82,'—','FA'],['J-2035','مینا رضایی','تست','canc',12,'۰۰:۱۸','EN'],['J-2034','هستی فتحی','مصاحبه','done',100,'۰۶:۴۴','FA+EN'],['J-2033','سارا احمدی','ولاگ','done',100,'۰۱:۵۵','FA']];
+var CATS={bug:['باگ','bug'],q:['سوال','help'],ad:['تبلیغات در برنامه','ads'],idea:['پیشنهاد','bulb'],acc:['حساب کاربری','user'],vid:['پردازش و خروجی','jobs']};
+var TS={open:['باز','b'],review:['در حال بررسی','w'],answered:['پاسخ داده شد',''],closed:['بسته','g']};
+var TK=[{id:'SN-1046',c:'ad',s:'درخواست تبلیغ برای فروشگاه',u:'نیما کریمی',st:'open',m:[['u','سلام، می‌خواهم یک ماه بنر تبلیغاتی بگذارم. هزینه و ابعاد تصویر چقدر است؟']]},{id:'SN-1045',c:'bug',s:'زیرنویس انگلیسی جا افتاده',u:'آریا موسوی',st:'review',m:[['u','در ویدیوی ۵ دقیقه‌ای جمله‌های انگلیسی رونویسی نشدند.']]},{id:'SN-1044',c:'q',s:'حداکثر طول ویدیو',u:'سارا احمدی',st:'answered',m:[['u','حداکثر طول ویدیو چقدر است؟'],['a','هر ویدیو حداکثر ۱۰ دقیقه است.']]},{id:'SN-1043',c:'idea',s:'افکت‌های بیشتر',u:'مینا رضایی',st:'open',m:[['u','ممکن است افکت‌های بیشتری برای تیتر اضافه شود؟']]},{id:'SN-1042',c:'acc',s:'تغییر ایمیل',u:'پویا صادقی',st:'closed',m:[['u','می‌خواهم ایمیلم را عوض کنم.'],['a','از بخش پروفایل انجام می‌شود.']]}];
+var ADS=[['کمپین پاییز','https://example.com/fall','۱۴۰۵/۰۸/۰۱','۱۴۰۵/۰۸/۳۰',0,null]];
+var VER=[['1.1.0',2,1,'افکت‌های جدید و سرعت بیشتر','۱۴۰۵/۰۹/۰۱',1],['1.0.0',1,0,'نسخهٔ اول','۱۴۰۵/۰۸/۰۱',0]];
+var AUD=[['۱۴:۰۲','مدیر کل','ورود به پنل']];
+function audit(t){var d=new Date();AUD.unshift([f(d.getHours()).padStart(2,'۰')+':'+f(d.getMinutes()).padStart(2,'۰'),'مدیر کل',t]);renderAudit()}
+// nav
+$('#nav').innerHTML=PG.map(function(p,i){return '<button class="nv'+(i?'':' on')+'" data-p="'+p[0]+'">'+ic(p[2])+p[1]+(p[0]==='tickets'?'<span class="bd" id="tb"></span>':'')+'</button>'}).join('');
+function go(p){$$('.nv[data-p]').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});$$('.page').forEach(function(x){x.classList.toggle('on',x.id==='p-'+p)});$('#ttl').textContent=PG.filter(function(x){return x[0]===p})[0][1];$('#side').classList.remove('open');scrollTo({top:0})}
+$('#nav').onclick=function(e){var b=e.target.closest('.nv');if(b)go(b.dataset.p)};
+$('#mb').onclick=function(){$('#side').classList.toggle('open')};
+// login
+$('#lf').onsubmit=function(e){e.preventDefault();if(!$('#lu').value.trim()||!$('#lp').value||$('#lc').value.length<6){$('#le').textContent='نام کاربری، رمز و کد ۶ رقمی را وارد کنید.';return}$('#login').style.display='none';say('خوش آمدید')};
+$('#out').onclick=function(){$('#login').style.display='grid';$('#lp').value='';$('#lc').value=''};
+// dashboard
+function dash(){var S=[['کل کاربران',1248,'users'],['کاربران فعال امروز',312,'users'],['ویدیوهای آپلودشده',8431,'jobs'],['پردازش موفق',8102,'jobs'],['پردازش ناموفق',64,'sys'],['صف فعلی',J.filter(function(j){return j[3]==='queue'||j[3]==='proc'||j[3]==='trans'||j[3]==='rend'}).length,'ai']];
+ $('#stats').innerHTML=S.map(function(s){return '<div class="card stat"><div class="ic">'+ic(s[2])+'</div><small>'+s[0]+'</small><b data-n="'+s[1]+'">۰</b></div>'}).join('');
+ $$('#stats [data-n]').forEach(function(el){var to=+el.dataset.n,t0=performance.now();(function g(t){var p=Math.min((t-t0)/1200,1);el.textContent=f(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(g)})(t0)});
+ var D=[['ش',92,3],['ی',118,5],['د',104,2],['س',137,8],['چ',121,4],['پ',149,6],['ج',163,9]],h='<defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs>';
+ D.forEach(function(d,i){var x=24+i*57,bh=d[1]/170*140;h+='<rect x="'+x+'" y="'+(150-bh)+'" width="34" height="'+bh+'" rx="9" fill="url(#gb)" opacity=".9"><animate attributeName="height" from="0" to="'+bh+'" dur=".8s" begin="'+(i*.08)+'s" fill="freeze"/><animate attributeName="y" from="150" to="'+(150-bh)+'" dur=".8s" begin="'+(i*.08)+'s" fill="freeze"/></rect><rect x="'+x+'" y="'+(150-d[2]/170*140)+'" width="34" height="'+(d[2]/170*140)+'" rx="5" fill="#fb7185"/><text x="'+(x+17)+'" y="172" fill="#a39cc4" font-size="12" text-anchor="middle" font-family="Vazirmatn">'+d[0]+'</text><text x="'+(x+17)+'" y="'+(144-bh)+'" fill="#f4f1ff" font-size="11" text-anchor="middle" font-family="Vazirmatn">'+f(d[1])+'</text>'});
+ $('#chart').innerHTML=h;rings();recent()}
+function rings(){var R=[['پردازنده',38],['حافظه',61],['GPU',24],['دیسک',47]];$('#rings').innerHTML=R.map(function(r){return '<div class="ring"><div class="rg" style="--p:'+r[1]+'"><b>'+f(r[1])+'٪</b></div>'+r[0]+'</div>'}).join('')}
+function recent(){$('#recent').innerHTML='<thead><tr><th>شناسه</th><th>کاربر</th><th>پروژه</th><th>وضعیت</th></tr></thead><tbody>'+J.slice(0,5).map(function(j){return '<tr><td>'+j[0]+'</td><td>'+j[1]+'</td><td>'+j[2]+'</td><td><span class="chip '+ST[j[3]][1]+'">'+ST[j[3]][0]+'</span></td></tr>'}).join('')+'</tbody>'}
+// users
+function users(){var q=$('#us').value.trim();$('#ut').innerHTML='<thead><tr><th>کاربر</th><th>ایمیل</th><th>عضویت</th><th>ویدیو</th><th>دقیقه</th><th>وضعیت</th><th></th></tr></thead><tbody>'+U.map(function(u,i){return [u,i]}).filter(function(x){return !q||x[0][0].indexOf(q)>-1||x[0][1].indexOf(q)>-1}).map(function(x){var u=x[0],i=x[1];return '<tr><td><b>'+u[0]+'</b></td><td dir="ltr" style="text-align:start">'+u[1]+'</td><td>'+u[2]+'</td><td>'+f(u[3])+'</td><td>'+f(u[4])+'</td><td><span class="chip '+(u[5]?'':'r')+'">'+(u[5]?'فعال':'معلق')+'</span></td><td><button class="btn s o" data-v="'+i+'">جزئیات</button> <button class="btn s '+(u[5]?'d':'')+'" data-t="'+i+'">'+(u[5]?'تعلیق':'بازگردانی')+'</button></td></tr>'}).join('')+'</tbody>'}
+$('#us').oninput=users;
+$('#ut').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t!==undefined){var u=U[+b.dataset.t];u[5]=u[5]?0:1;audit((u[5]?'بازگردانی ':'تعلیق ')+'کاربر '+u[0]);say(u[5]?'حساب بازگردانی شد':'حساب معلق شد');users()}else if(b.dataset.v!==undefined){var u2=U[+b.dataset.v];$('#mbx').innerHTML='<h3 style="margin-bottom:12px">'+u2[0]+'</h3><div class="lr"><span>ایمیل</span><span dir="ltr">'+u2[1]+'</span></div><div class="lr"><span>پروژه‌ها</span><b>'+f(u2[3])+'</b></div><div class="lr"><span>دقیقهٔ پردازش‌شده</span><b>'+f(u2[4])+'</b></div><div class="lr"><span>سقف پردازش همزمان</span><input class="in" value="1" style="width:80px" dir="ltr"></div><div class="bar" style="margin:14px 0 0"><button class="btn" id="mok">ذخیره</button><button class="btn o" id="mcl">بستن</button></div>';$('#md').classList.add('on');$('#mok').onclick=function(){audit('ویرایش محدودیت کاربر '+u2[0]);say('ذخیره شد');$('#md').classList.remove('on')};$('#mcl').onclick=function(){$('#md').classList.remove('on')}}};
+$('#md').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+// jobs
+var JF='all';
+function jobs(){var ks=['all'].concat(Object.keys(ST));$('#jf').innerHTML=ks.map(function(k){return '<button class="'+(k===JF?'on':'')+'" data-k="'+k+'">'+(k==='all'?'همه':ST[k][0])+'</button>'}).join('');
+ $('#jt').innerHTML='<thead><tr><th>شناسه</th><th>کاربر</th><th>پروژه</th><th>زبان</th><th>پیشرفت</th><th>وضعیت</th><th></th></tr></thead><tbody>'+J.map(function(j,i){return [j,i]}).filter(function(x){return JF==='all'||x[0][3]===JF}).map(function(x){var j=x[0],i=x[1],act=['queue','proc','trans','rend'].indexOf(j[3])>-1;return '<tr><td>'+j[0]+'</td><td>'+j[1]+'</td><td>'+j[2]+'</td><td>'+j[6]+'</td><td><span class="pb"><i style="width:'+j[4]+'%"></i></span>'+f(j[4])+'٪</td><td><span class="chip '+ST[j[3]][1]+'">'+ST[j[3]][0]+'</span></td><td>'+(act?'<button class="btn s d" data-c="'+i+'">لغو</button>':j[3]==='fail'?'<button class="btn s" data-r="'+i+'">تلاش مجدد</button>':'')+'</td></tr>'}).join('')+'</tbody>'}
+$('#jf').onclick=function(e){var b=e.target.closest('button');if(b){JF=b.dataset.k;jobs()}};
+$('#jt').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.c!==undefined){var j=J[+b.dataset.c];j[3]='canc';audit('لغو پردازش '+j[0]);say('پردازش لغو شد')}else{var j2=J[+b.dataset.r];j2[3]='queue';j2[4]=0;audit('تلاش مجدد '+j2[0]);say('به صف اضافه شد')}jobs();dash()};
+// tickets
+var TF='all',TSEL=null;
+function tickets(){var ks=['all'].concat(Object.keys(CATS)),sv=$('#ts').value;$('#tf').innerHTML=ks.map(function(k){return '<button class="'+(k===TF?'on':'')+'" data-k="'+k+'">'+(k==='all'?'همه':CATS[k][0])+'</button>'}).join('');
+ var L=TK.filter(function(t){return(TF==='all'||t.c===TF)&&(!sv||t.st===sv)});
+ $('#tl').innerHTML=L.length?L.map(function(t){return '<div class="tli'+(t===TSEL?' on':'')+'" data-id="'+t.id+'"><div class="tic">'+ic(CATS[t.c][1])+'</div><div style="flex:1;min-width:0"><h4>'+esc(t.s)+'</h4><small>'+t.id+' · '+t.u+' · '+CATS[t.c][0]+'</small></div><span class="chip '+TS[t.st][1]+'">'+TS[t.st][0]+'</span></div>'}).join(''):'<p style="color:var(--mute)">تیکتی پیدا نشد.</p>';
+ var n=TK.filter(function(t){return t.st==='open'}).length;$('#tb').textContent=n?f(n):'';$('#tb').style.display=n?'':'none';thread()}
+function thread(){var t=TSEL;if(!t){return}$('#td').innerHTML='<h3>'+esc(t.s)+' <span class="chip '+TS[t.st][1]+'">'+TS[t.st][0]+'</span></h3><small style="color:var(--mute)">'+t.id+' · '+t.u+' · '+CATS[t.c][0]+'</small><div style="margin:10px 0">'+t.m.map(function(m){return '<div class="bub '+m[0]+'"><small>'+(m[0]==='a'?'پشتیبانی':t.u)+'</small>'+esc(m[1])+'</div>'}).join('')+'</div>'+(t.st==='closed'?'<p style="color:var(--mute)">این تیکت بسته شده است.</p>':'<textarea class="in" id="rp" rows="3" placeholder="پاسخ شما…"></textarea><div class="bar" style="margin:10px 0 0"><button class="btn" id="rs">ارسال پاسخ</button><button class="btn o" id="rv">در حال بررسی</button><button class="btn d" id="rc">بستن تیکت</button></div>')
+ if(t.st!=='closed'){$('#rs').onclick=function(){var v=$('#rp').value.trim();if(!v)return;t.m.push(['a',v]);t.st='answered';audit('پاسخ به تیکت '+t.id);say('پاسخ ارسال شد');tickets()};$('#rv').onclick=function(){t.st='review';audit('بررسی تیکت '+t.id);tickets()};$('#rc').onclick=function(){t.st='closed';audit('بستن تیکت '+t.id);say('تیکت بسته شد');tickets()}}}
+$('#tf').onclick=function(e){var b=e.target.closest('button');if(b){TF=b.dataset.k;tickets()}};$('#ts').onchange=tickets;
+$('#tl').onclick=function(e){var r=e.target.closest('.tli');if(r){TSEL=TK.filter(function(t){return t.id===r.dataset.id})[0];tickets()}};
+// ads
+var ADIMG=null;
+function ads(){var a=ADS.filter(function(x){return x[4]})[0];$('#apv').innerHTML=a&&a[5]?'<span>تبلیغ</span><img alt="" src="'+a[5]+'">':a?'<span>تبلیغ</span>'+esc(a[0]):'محل تبلیغات شما';
+ $('#at2').innerHTML='<thead><tr><th>عنوان</th><th>لینک</th><th>بازه</th><th>وضعیت</th><th></th></tr></thead><tbody>'+ADS.map(function(x,i){return '<tr><td><b>'+esc(x[0])+'</b></td><td dir="ltr" style="text-align:start">'+esc(x[1])+'</td><td>'+x[2]+' تا '+x[3]+'</td><td><span class="chip '+(x[4]?'':'g')+'">'+(x[4]?'فعال':'غیرفعال')+'</span></td><td><button class="btn s o" data-a="'+i+'">'+(x[4]?'غیرفعال':'فعال‌سازی')+'</button> <button class="btn s d" data-d="'+i+'">حذف</button></td></tr>'}).join('')+'</tbody>'}
+$('#ai').onchange=function(){var fl=this.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){ADIMG=r.result;$('#apv').innerHTML='<span>تبلیغ</span><img alt="" src="'+ADIMG+'">'};r.readAsDataURL(fl)};
+$('#apub').onclick=function(){var t=$('#at').value.trim(),l=$('#al').value.trim();if(!t||!l||!ADIMG){say('عنوان، لینک و تصویر را وارد کنید');return}ADS.forEach(function(x){x[4]=0});ADS.unshift([t,l,$('#as').value||'—',$('#ae').value||'—',1,ADIMG]);audit('انتشار بنر «'+t+'»');say('بنر منتشر شد');$('#at').value='';$('#al').value='';ADIMG=null;ads()};
+$('#at2').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.a!==undefined){var i=+b.dataset.a,on=ADS[i][4];ADS.forEach(function(x){x[4]=0});ADS[i][4]=on?0:1;audit((on?'غیرفعال‌سازی ':'فعال‌سازی ')+'بنر «'+ADS[i][0]+'»')}else{audit('حذف بنر «'+ADS[+b.dataset.d][0]+'»');ADS.splice(+b.dataset.d,1)}ads()};
+// updates
+var MAND=false;
+function upd(){var a=VER.filter(function(v){return v[5]})[0];$('#uact').innerHTML=a?'<div class="lr"><span>نسخه</span><b dir="ltr">'+a[0]+' ('+f(a[1])+')</b></div><div class="lr"><span>نوع</span><span class="chip '+(a[2]?'r':'')+'">'+(a[2]?'اجباری':'اختیاری')+'</span></div><div class="lr"><span>یادداشت</span><span>'+esc(a[3])+'</span></div>':'<p style="color:var(--mute)">نسخه‌ای منتشر نشده است.</p>';
+ $('#ut2').innerHTML='<thead><tr><th>نسخه</th><th>کد</th><th>نوع</th><th>تاریخ</th><th>وضعیت</th><th></th></tr></thead><tbody>'+VER.map(function(v,i){return '<tr><td dir="ltr" style="text-align:start"><b>'+v[0]+'</b></td><td>'+f(v[1])+'</td><td>'+(v[2]?'اجباری':'اختیاری')+'</td><td>'+v[4]+'</td><td><span class="chip '+(v[5]?'':'g')+'">'+(v[5]?'فعال':'قدیمی')+'</span></td><td>'+(v[5]?'':'<button class="btn s o" data-b="'+i+'">بازگشت به این نسخه</button>')+'</td></tr>'}).join('')+'</tbody>'}
+$('#umd').onclick=function(){MAND=!MAND;this.classList.toggle('on',MAND)};
+$('#upub').onclick=function(){var n=$('#un').value.trim(),c=parseInt($('#uc').value);if(!$('#uf').files[0]||!n||!c){say('فایل APK، نام و کد نسخه را وارد کنید');return}if(VER.some(function(v){return v[1]>=c})){say('کد نسخه باید از نسخه‌های قبلی بزرگ‌تر باشد');return}VER.forEach(function(v){v[5]=0});VER.unshift([n,c,MAND?1:0,$('#ur').value.trim()||'—','۱۶ آذر ۱۴۰۵',1]);audit('انتشار نسخهٔ '+n);say('نسخهٔ جدید منتشر شد');upd()};
+$('#ut2').onclick=function(e){var b=e.target.closest('button');if(!b)return;VER.forEach(function(v){v[5]=0});VER[+b.dataset.b][5]=1;audit('بازگشت به نسخهٔ '+VER[+b.dataset.b][0]);say('نسخهٔ فعال تغییر کرد');upd()};
+// ai
+$$('.seg').forEach(function(s){s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].slice.call(s.querySelectorAll('button')).forEach(function(x){x.classList.toggle('on',x===b)})})});
+$$('.tg').forEach(function(t){if(t.id!=='umd')t.onclick=function(){t.classList.toggle('on')}});
+$('#cc').oninput=function(){$('#ccv').textContent=f(+this.value)};
+$('#aisv').onclick=function(){audit('ذخیرهٔ تنظیمات هوش مصنوعی');say('تنظیمات ذخیره شد')};
+// system
+var SV=[['API (FastAPI)',1,'۱۲ روز'],['Worker',1,'۱۲ روز'],['PostgreSQL',1,'۳۰ روز'],['Nginx / HTTPS',1,'۳۰ روز']];
+function sys(){$('#svt').innerHTML='<thead><tr><th>سرویس</th><th>وضعیت</th><th>آپ‌تایم</th><th></th></tr></thead><tbody>'+SV.map(function(s,i){return '<tr><td>'+s[0]+'</td><td><span class="chip">در حال اجرا</span></td><td>'+s[2]+'</td><td><button class="btn s o" data-s="'+i+'">ری‌استارت</button></td></tr>'}).join('')+'</tbody>';
+ var B=[['ویدیوها',62],['صدا و فایل‌های موقت',18],['APK و بنرها',4],['پشتیبان',22]];$('#stor').innerHTML=B.map(function(b){return '<div class="lr"><span>'+b[0]+'</span><span><span class="pb" style="width:120px"><i style="width:'+b[1]+'%"></i></span>'+f(b[1])+'٪</span></div>'}).join('')+'<div class="lr"><span>آخرین پشتیبان</span><span id="lbk">امروز ۰۳:۰۰</span></div>';
+ $('#lg').innerHTML='<div>[14:02:11] INFO  job J-2041 completed</div><div class="w">[13:58:40] WARN  queue size 7</div><div class="e">[13:41:02] ERROR job J-2037 ffprobe: invalid data</div><div>[13:30:00] INFO  backup finished</div>'}
+$('#svt').onclick=function(e){var b=e.target.closest('button');if(b){audit('ری‌استارت '+SV[+b.dataset.s][0]);say('سرویس ری‌استارت شد')}};
+$('#bk').onclick=function(){audit('پشتیبان‌گیری از پایگاه داده');$('#lbk').textContent='همین الان';say('پشتیبان‌گیری انجام شد')};
+function renderAudit(){$('#aut').innerHTML='<thead><tr><th>ساعت</th><th>مدیر</th><th>عملیات</th></tr></thead><tbody>'+AUD.map(function(a){return '<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+esc(a[2])+'</td></tr>'}).join('')+'</tbody>'}
+dash();users();jobs();tickets();ads();upd();sys();renderAudit();
+</script>
+</body>
+</html>

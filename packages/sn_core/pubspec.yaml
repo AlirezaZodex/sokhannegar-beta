@@ -1,0 +1,11 @@
+name: sn_core
+description: Shared theme, widgets and API client for SokhanNegar apps.
+version: 1.0.0-beta+1
+publish_to: none
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: any
+  flutter_secure_storage: any
