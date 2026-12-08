@@ -12,8 +12,8 @@ class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   Future<void> pickAvatar(BuildContext context) async {
-    final r = await FilePicker.platform.pickFiles(type: FileType.image);
-    final path = r?.files.single.path;
+    final r = await FilePicker.pickFile(type: FileType.image);
+    final path = r?.path;
     if (path != null) await AppState.I.setAvatar(path);
   }
 

@@ -354,8 +354,8 @@ class _St extends State<StudioScreen> {
         label: Tr.t('افزودن فونت'),
         icon: Icons.upload_file,
         onTap: () async {
-          final r = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['ttf', 'otf']);
-          final path = r?.files.single.path;
+          final r = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['ttf', 'otf']);
+          final path = r?.path;
           if (path == null) return;
           final fam = await FontManager.importFont(path);
           if (fam == null) {
