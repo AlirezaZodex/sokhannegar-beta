@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BETA: the server is reached by IP over plain HTTP, so cleartext is allowed ONLY for that host.
+     Before a public release put the API behind a domain + HTTPS and delete the domain-config block. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false"/>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">5.57.32.75</domain>
+    </domain-config>
+</network-security-config>

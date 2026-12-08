@@ -1,0 +1,14 @@
+# Verified for Windows availability by design (pure-python or wheels on PyPI). Pin after first successful install: pip freeze > requirements.lock
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+python-multipart>=0.0.9
+pyjwt>=2.7
+psutil>=5.9
+pillow>=10.0
+# AI engine (needs ~1-3 GB for models). faster-whisper >= 1.1.0 is required for per-segment language detection (multilingual=True)
+faster-whisper>=1.1.0
+# PostgreSQL is optional (set DATABASE_URL=postgresql+psycopg://...)
+# psycopg[binary]>=3.1
+pytest>=8.0
+httpx>=0.27
